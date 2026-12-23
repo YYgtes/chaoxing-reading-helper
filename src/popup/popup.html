@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学习通阅读助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">📖</span>
+        <span class="name">学习通阅读助手</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-card">
+      <div class="status-head">
+        <span id="statusText" class="status-text">运行中</span>
+        <span class="target-text">目标 <b id="targetMinutes">1080</b> 分钟</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <span id="progressPercent" class="progress-percent">0%</span>
+      </div>
+      <div class="time-display">
+        <span id="runTime" class="run-time">00:00:00</span>
+        <span class="run-label">本次已运行</span>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-item">
+        <span id="activeCount" class="stat-num">0</span>
+        <span class="stat-label">模拟活动</span>
+      </div>
+      <div class="stat-item">
+        <span id="scrollCount" class="stat-num">0</span>
+        <span class="stat-label">滚动次数</span>
+      </div>
+      <div class="stat-item">
+        <span id="switchCount" class="stat-num">0</span>
+        <span class="stat-label">切换文档</span>
+      </div>
+      <div class="stat-item">
+        <span id="pageProgress" class="stat-num">0%</span>
+        <span class="stat-label">当前页进度</span>
+      </div>
+    </section>
+
+    <section class="settings">
+      <h3 class="settings-title">参数设置</h3>
+
+      <div class="form-row">
+        <label for="scrollInterval">滚动间隔（秒）</label>
+        <input type="number" id="scrollInterval" min="3" max="60" />
+      </div>
+      <div class="form-row">
+        <label for="scrollStep">每次滚动（像素）</label>
+        <input type="number" id="scrollStep" min="40" max="800" />
+      </div>
+      <div class="form-row">
+        <label for="activityInterval">活动间隔（秒）</label>
+        <input type="number" id="activityInterval" min="5" max="120" />
+      </div>
+      <div class="form-row">
+        <label for="switchDelay">到底等待（秒）</label>
+        <input type="number" id="switchDelay" min="5" max="180" />
+      </div>
+      <div class="form-row inline-row">
+        <label for="autoSwitch">自动切换下一个文档</label>
+        <label class="switch small">
+          <input type="checkbox" id="autoSwitch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <p class="tip">保持本标签页打开即可自动累计有效阅读时长，切换到其他窗口也不会暂停。</p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
